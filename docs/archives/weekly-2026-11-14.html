@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>胆膵ジャーナルウォッチ Weekly | 主要32誌の最新臨床研究ダイジェスト</title>
+    <meta name="description" content="主要32誌から厳選した胆膵疾患・胆膵内視鏡領域の最新臨床研究（Original Article）ウィークリーダッシュボード。">
+    <meta property="og:title" content="胆膵ジャーナルウォッチ Weekly">
+    <meta property="og:description" content="主要32誌から厳選した胆膵領域の最新臨床研究・要約ダイジェスト。">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%94%AC%3C/text%3E%3C/svg%3E">
+    <style>
+        :root {
+            --bg-color: #f5f5f7;
+            --text-main: #1d1d1f;
+            --text-sub: #86868b;
+            --card-bg: #ffffff;
+            --accent: #0066cc;
+            --border-color: rgba(0, 0, 0, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: 40px;
+        }
+        
+        header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 0 12px;
+        }
+        .header-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .site-title-link {
+            text-decoration: none;
+            color: inherit;
+        }
+        .site-title-link:hover .site-title {
+            color: var(--accent);
+        }
+        .site-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--text-main); transition: color 0.2s ease; }
+        .sub-title { font-size: 13px; color: var(--text-sub); margin-top: 2px; }
+        .archive-select {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: #fff;
+            font-size: 13px;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+        
+        nav.tabs-nav {
+            max-width: 1000px;
+            margin: 12px auto 0;
+            padding: 0 24px;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            white-space: nowrap;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        nav.tabs-nav::-webkit-scrollbar {
+            display: none;
+        }
+        .tab-btn {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: none;
+            background: #e5e5ea;
+            color: var(--text-main);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        .tab-btn.active { background: var(--accent); color: #fff; }
+        
+        main { max-width: 1000px; margin: 24px auto; padding: 0 24px; }
+        
+        .nav-arrow {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 300;
+            color: var(--text-main);
+            text-decoration: none;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            z-index: 90;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+        .nav-arrow:hover {
+            background: #ffffff;
+            color: var(--accent);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            transform: translateY(-50%) scale(1.1);
+        }
+        .nav-arrow.disabled {
+            opacity: 0.2;
+            cursor: default;
+            pointer-events: none;
+            box-shadow: none;
+        }
+        .prev-arrow { left: 24px; }
+        .next-arrow { right: 24px; }
+
+        @media (max-width: 1120px) {
+            .prev-arrow { left: 8px; width: 38px; height: 38px; font-size: 22px; }
+            .next-arrow { right: 8px; width: 38px; height: 38px; font-size: 22px; }
+        }
+
+        .paper-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            border: 1px solid var(--border-color);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .paper-card:hover {
+            border-color: rgba(0, 102, 204, 0.3);
+            box-shadow: 0 6px 24px rgba(0,0,0,0.06);
+        }
+        
+        .card-header { display: flex; gap: 8px; margin-bottom: 12px; align-items: center; }
+        .badge { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 6px; text-transform: uppercase; }
+        .highlight-badge { background: #fff3dc; color: #b45309; border: 1px solid #fde68a; }
+        .journal-badge { background: #f1f5f9; color: #475569; }
+        .title-ja { font-size: 18px; font-weight: 700; margin-bottom: 6px; color: #0f172a; line-height: 1.35; }
+        .title-en { font-size: 13px; color: var(--text-sub); margin-bottom: 14px; font-style: italic; }
+        .meta-row { display: flex; gap: 16px; font-size: 12px; color: var(--text-sub); margin-bottom: 16px; flex-wrap: wrap; align-items: center; }
+        
+        .pmid-link {
+            color: var(--accent);
+            font-weight: 600;
+            background: #eff6ff;
+            padding: 3px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+        .pmid-link:hover {
+            background: #dbeafe;
+            text-decoration: underline;
+        }
+
+        .summary-box { background: #f8fafc; border-radius: 10px; padding: 14px; font-size: 13.5px; border: 1px solid #f1f5f9; }
+        .summary-item { margin-bottom: 6px; color: #334155; }
+        .summary-item:last-child { margin-bottom: 0; }
+        .summary-item strong { color: #0f172a; }
+
+        footer {
+            max-width: 1000px;
+            margin: 40px auto 0;
+            padding: 24px;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-sub);
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div>
+                <a href="../index.html" class="site-title-link">
+                    <div class="site-title">胆膵ジャーナルウォッチ Weekly</div>
+                </a>
+                <div class="sub-title">主要32誌から厳選した最新臨床研究ダイジェスト (2026年11月14日週)</div>
+            </div>
+            <select id="archive-select-dropdown" onchange="location.href=this.value" class="archive-select"><option value="#">読み込み中...</option></select>
+        </div>
+        <nav class="tabs-nav">
+            <button class="tab-btn active" onclick="filterCategory('all', this)">すべて</button>
+            <button class="tab-btn" onclick="filterCategory('highlight', this)">⭐ TOPハイライト</button>
+            <button class="tab-btn" onclick="filterCategory('endo', this)">1. 胆膵内視鏡</button>
+            <button class="tab-btn" onclick="filterCategory('pancreas-benign', this)">2. 膵良性疾患</button>
+            <button class="tab-btn" onclick="filterCategory('biliary-benign', this)">3. 胆道良性疾患</button>
+            <button class="tab-btn" onclick="filterCategory('cancer', this)">4. 膵・胆道悪性疾患</button>
+            <button class="tab-btn" onclick="filterCategory('case-report', this)">5. 症例報告</button>
+        </nav>
+    </header>
+
+    <div id="nav-arrows">
+        <span class="nav-arrow prev-arrow disabled">‹</span>
+        <span class="nav-arrow next-arrow disabled">›</span>
+    </div>
+
+    <main id="cards-container">
+        
+        <article class="paper-card endo highlight">
+            <div class="card-header">
+                <span class="badge highlight-badge">⭐ TOP HIGHLIGHT</span>
+                <span class="badge journal-badge">Gastrointestinal Endoscopy</span>
+            </div>
+            <h2 class="title-ja">穿刺前EUS評価によるEUS下肝胃吻合術（EUS-HGS）初回不成功予測モデルの開発と内部検証：3因子スコアの有用性</h2>
+            <p class="title-en">Pre-puncture EUS-based prediction of technical failure during EUS-guided hepaticogastrostomy: development and internal validation of a three-factor model.</p>
+            <div class="meta-row">
+                <span>👤 Ogura T et al.</span>
+                <span>📅 2026-Nov-12</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43020139" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 43020139 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 単施設後方視的コホート研究（ブートストラップ法2,000回による内部検証） / 453例</div>
+                <div class="summary-item"><strong>主要結果:</strong> 初回手技成功率は88.3%、不成功率は11.7%であった。穿刺前の胆管径小（OR 0.282/1mm増）、針-胆管角の鋭角化（OR 0.632/10°増）、肝実質長大（OR 1.144/1mm増）が初回不成功の独立予測因子として同定された。これらを統合した3因子モデルのAUCは0.932（補正後AUC 0.927）と極めて高く、低・中・高リスク群の実測不成功率はそれぞれ1.7%、9.0%、51.9%であった。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> 胆管穿刺前にEUS上で得られる胆管径・穿刺角度・肝実質長の3因子を評価することでEUS-HGSの難度と失敗リスクを正確に事前層別化でき、術前戦略や代替アプローチの選択に大きく貢献する。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card pancreas-benign highlight">
+            <div class="card-header">
+                <span class="badge highlight-badge">⭐ TOP HIGHLIGHT</span>
+                <span class="badge journal-badge">Pancreas</span>
+            </div>
+            <h2 class="title-ja">京都ハイリスク所見で見逃される進行新生物を伴う分枝型IPMNの病理学的・分子的特徴と術前診断アプローチ</h2>
+            <p class="title-en">Pathologic and Molecular Characterization of Branch Duct Intraductal Papillary Mucinous Neoplasm With Advanced Neoplasia Under-Recognized by Kyoto High-Risk Stigmata.</p>
+            <div class="meta-row">
+                <span>👤 Maloof T et al.</span>
+                <span>📅 2026-Nov-13</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43024803" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 43024803 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 後方視的コホート研究（2つの前向き試験の切除例） / 68例</div>
+                <div class="summary-item"><strong>主要結果:</strong> 切除68例中26例（38.2%）に高度異形成/浸潤癌（HGD/IC）を認め、非肉眼乳頭状（non-macropapillary）病変で有意に高頻度であった（53.1% vs 25.0%, P=0.017）。京都ハイリスク所見（HRS）は特異度95.2%だが感度は53.8%にとどまり、HRS陰性52例中12例（23.1%）にHGD/ICが存在した。HRS見逃し例は微小乳頭状・GNAS変異陰性・体尾部局在が特徴的であった。EUS-nCLEの併用により感度は52%から80%（P=0.016、特異度81%）へ向上した。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> 京都HRS基準単独では微小乳頭状やGNAS陰性を示す体尾部分枝型IPMNの悪性病変を見落とす危険性があり、EUS-nCLEや嚢胞液遺伝子解析を組み合わせた術前多角的診断が極めて重要である。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card cancer highlight">
+            <div class="card-header">
+                <span class="badge highlight-badge">⭐ TOP HIGHLIGHT</span>
+                <span class="badge journal-badge">Lancet</span>
+            </div>
+            <h2 class="title-ja">切除可能およびボーダーライン切除可能膵管腺癌に対する術前mFOLFIRINOX vs PAXG療法の比較第3相RCT（PACT-21 CASSANDRA試験）</h2>
+            <p class="title-en">Preoperative mFOLFIRINOX versus PAXG for stage I-III resectable and borderline resectable pancreatic ductal adenocarcinoma (PACT-21 CASSANDRA): results of the first randomisation analysis of a randomised, open-label, 2 × 2 factorial phase 3 trial.</p>
+            <div class="meta-row">
+                <span>👤 Reni M et al.</span>
+                <span>📅 2026-Dec-20</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/41275879" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 41275879 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 多施設共同非盲検第3相無作為化比較試験（RCT） / 260例（PAXG群132例、mFOLFIRINOX群128例）</div>
+                <div class="summary-item"><strong>主要結果:</strong> 術前化学療法としてPAXG（シスプラチン+nab-パクリタキセル+カペシタビン+ゲムシタビン）群はmFOLFIRINOX群と比較し、無イベント生存期間（EFS）中央値を10.2か月から16.0か月へ有意に延長した（HR 0.63, 95% CI 0.47-0.84, p=0.0018）。Grade 3以上の有害事象発生率はPAXG群66%、mFOLFIRINOX群61%と同等であった。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> 切除可能・境界切除可能膵癌に対する術前PAXG療法はmFOLFIRINOXを有意に凌駕する治療成績を示し、今後の術前標準化学療法および新規比較臨床試験の新たな対照群となり得る重要なエビデンスである。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card endo">
+            <div class="card-header">
+                
+                <span class="badge journal-badge">Gut and Liver</span>
+            </div>
+            <h2 class="title-ja">迅速ウレアーゼ試験によるヘリコバクター・ピロリ感染診断のための最適生検採取部位の検討</h2>
+            <p class="title-en">Optimal Sampling Site for the Diagnosis of </p>
+            <div class="meta-row">
+                <span>👤 Kim Y et al.</span>
+                <span>📅 2026-Nov-15</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42270327" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 42270327 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 前向き診断精度検証研究 / 377例</div>
+                <div class="summary-item"><strong>主要結果:</strong> 免疫組織化学（IHC）染色を基準とし、胃内5部位から採取した組織を用いた迅速ウレアーゼ試験（RUT）の診断能を評価した。胃前庭部大弯および胃体部大弯の2部位から生検を実施した場合に最も高い診断精度が得られた。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> 上部消化管内視鏡におけるRUTを用いたピロリ感染判定では、偽陰性を減らし診断精度を最大化するために前庭部大弯と体部大弯の計2部位生検アプローチが推奨される。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card pancreas-benign">
+            <div class="card-header">
+                
+                <span class="badge journal-badge">Gut and Liver</span>
+            </div>
+            <h2 class="title-ja">韓国膵胆道学会による自己免疫性膵炎（AIP）の臨床実践ガイドライン</h2>
+            <p class="title-en">Clinical Practice Guideline of Korean Pancreatobiliary Association for Autoimmune Pancreatitis.</p>
+            <div class="meta-row">
+                <span>👤 Chung KH et al.</span>
+                <span>📅 2026-Nov-15</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43021743" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 43021743 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 診療ガイドライン（広範な文献レビューおよびデルファイ法による専門家合意）</div>
+                <div class="summary-item"><strong>主要結果:</strong> 自己免疫性膵炎（AIP）の診断、ステロイド初期治療、維持療法、再燃管理に関して、最新の国際的エビデンスと韓国の臨床現場を踏まえた推奨事項を策定した。標準化された分類システムに基づき推奨度とエビデンスレベルが明示されている。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> AIP診療における施設間・術者間の判断のばらつきを減らし、診断から再燃予防に至る一連の過程でエビデンスに基づいた標準的かつ合理的な意思決定を支援する指針となる。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card biliary-benign">
+            <div class="card-header">
+                
+                <span class="badge journal-badge">Gut and Liver</span>
+            </div>
+            <h2 class="title-ja">ERCP下総胆管結石除去における広径フレア付き新規短尺完全被覆SEMSを用いた耐久性コンジット作成：パイロット研究</h2>
+            <p class="title-en">Creation of a Durable Conduit with a Novel Self-Expandable Metal Stent for Stone Extraction in Endoscopic Retrograde Cholangiopancreatography: A Pilot Study.</p>
+            <div class="meta-row">
+                <span>👤 Cho E et al.</span>
+                <span>📅 2026-Nov-15</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/41306098" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 41306098 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 前向き単群パイロット研究 / 20例</div>
+                <div class="summary-item"><strong>主要結果:</strong> 総胆管結石20例において、全長3cmの広径フレア付き新規完全被覆SEMS留置による手技成功率は95%（19/20）、治療成功率は90%（18/20）であり、ステント抜去は100%可能であった。有害事象は軽症膵炎15%（3/20）、胆管炎5%（1/20）で、中等症以上の膵炎や出血、穿孔は認めなかった。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> 乳頭部処置が困難な症例や出血高リスク・解剖学的改変例において、本短尺完全被覆SEMS留置によるコンジット形成は重篤な合併症なく安全かつ効率的な結石除去を可能にする有望な選択肢である。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card cancer">
+            <div class="card-header">
+                
+                <span class="badge journal-badge">Endoscopy</span>
+            </div>
+            <h2 class="title-ja">十二指腸乳頭部側方発育型腫瘍に対する大乳頭部一括内視鏡的粘膜下層剥離術（ESDIP）後の局所遺残・再発リスク因子と臨床成績</h2>
+            <p class="title-en">Clinical outcomes and risk factors for local residual/recurrent tumors after endoscopic submucosal dissection including major papilla for laterally spreading ampullary tumors.</p>
+            <div class="meta-row">
+                <span>👤 Yahagi N et al.</span>
+                <span>📅 2026-Nov-09</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42648706" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 42648706 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 単施設後方視的コホート研究 / 55例（試行81例中適格例）</div>
+                <div class="summary-item"><strong>主要結果:</strong> ESDIP試行81例中78例（96.3%）で一括切除に成功。適格55例（中央値腫瘍径38mm）において、乳頭管断端（PDM）を除く水平・垂直断端陰性率は87%であったが、PDM陰性率は62%、R0切除率は53%にとどまった。3年累積遺残・再発率は33%（全例乳頭内局所）であり、PDM陽性/評価不能が再発の独立規定因子であった（HR 8.35, 95% CI 2.35-29.64）。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> ESDIPは側方発育型乳頭部病変に対する高い一括切除能を有する一方、乳頭管内断端陽性に起因する局所再発頻度の高さが主たる課題であり、厳重な術後乳頭部内視鏡フォローが不可欠である。</div>
+            </div>
+        </article>
+        
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Pancreatobiliary Journal Watch Weekly. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const CURRENT_DATE = "2026-11-14";
+        const IS_ROOT = false;
+
+        fetch('../archives.json')
+            .then(res => res.json())
+            .then(dates => {
+                if (!dates || dates.length === 0) return;
+
+                const latestDate = dates[0];
+                const pastDates = dates.slice(1);
+                const selectEl = document.getElementById('archive-select-dropdown');
+                selectEl.innerHTML = '';
+
+                const topPath = '../index.html';
+                const archPrefix = '';
+
+                const optLatest = document.createElement('option');
+                optLatest.value = topPath;
+                optLatest.textContent = `最新号 (${latestDate})`;
+                if (CURRENT_DATE === latestDate) optLatest.selected = true;
+                selectEl.appendChild(optLatest);
+
+                pastDates.forEach(pDate => {
+                    const opt = document.createElement('option');
+                    opt.value = `weekly-${pDate}.html`;
+                    opt.textContent = `${pDate}号`;
+                    if (pDate === CURRENT_DATE) opt.selected = true;
+                    selectEl.appendChild(opt);
+                });
+
+                const idx = dates.indexOf(CURRENT_DATE);
+                const prevDate = (idx >= 0 && idx < dates.length - 1) ? dates[idx + 1] : null;
+                const nextDate = (idx > 0) ? dates[idx - 1] : null;
+
+                const arrowsContainer = document.getElementById('nav-arrows');
+                let prevHtml = '<span class="nav-arrow prev-arrow disabled">‹</span>';
+                let nextHtml = '<span class="nav-arrow next-arrow disabled">›</span>';
+
+                if (prevDate) {
+                    prevHtml = `<a href="weekly-${prevDate}.html" class="nav-arrow prev-arrow" title="前の週（過去号）へ">‹</a>`;
+                }
+
+                if (nextDate) {
+                    const nextUrl = (nextDate === latestDate) ? '../index.html' : `weekly-${nextDate}.html`;
+                    nextHtml = `<a href="${nextUrl}" class="nav-arrow next-arrow" title="次の週（最新方向）へ">›</a>`;
+                }
+
+                arrowsContainer.innerHTML = prevHtml + nextHtml;
+            })
+            .catch(err => console.error("Archive JSON load error:", err));
+
+        function filterCategory(cat, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const cards = document.querySelectorAll('.paper-card');
+            cards.forEach(card => {
+                if (cat === 'all') {
+                    card.style.display = 'block';
+                } else {
+                    if (card.classList.contains(cat)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') {
+                const prevBtn = document.querySelector('.prev-arrow:not(.disabled)');
+                if (prevBtn) prevBtn.click();
+            } else if (e.key === 'ArrowRight') {
+                const nextBtn = document.querySelector('.next-arrow:not(.disabled)');
+                if (nextBtn) nextBtn.click();
+            }
+        });
+    </script>
+</body>
+</html>
