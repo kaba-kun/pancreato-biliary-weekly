@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>胆膵ジャーナルウォッチ Weekly | 主要32誌の最新臨床研究ダイジェスト</title>
+    <meta name="description" content="主要32誌から厳選した胆膵疾患・胆膵内視鏡領域の最新臨床研究（Original Article）ウィークリーダッシュボード。">
+    <meta property="og:title" content="胆膵ジャーナルウォッチ Weekly">
+    <meta property="og:description" content="主要32誌から厳選した胆膵領域の最新臨床研究・要約ダイジェスト。">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%94%AC%3C/text%3E%3C/svg%3E">
+    <style>
+        :root {
+            --bg-color: #f5f5f7;
+            --text-main: #1d1d1f;
+            --text-sub: #86868b;
+            --card-bg: #ffffff;
+            --accent: #0066cc;
+            --border-color: rgba(0, 0, 0, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: 40px;
+        }
+        
+        header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 0 12px;
+        }
+        .header-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .site-title-link {
+            text-decoration: none;
+            color: inherit;
+        }
+        .site-title-link:hover .site-title {
+            color: var(--accent);
+        }
+        .site-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--text-main); transition: color 0.2s ease; }
+        .sub-title { font-size: 13px; color: var(--text-sub); margin-top: 2px; }
+        .archive-select {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: #fff;
+            font-size: 13px;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+        
+        nav.tabs-nav {
+            max-width: 1000px;
+            margin: 12px auto 0;
+            padding: 0 24px;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            white-space: nowrap;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        nav.tabs-nav::-webkit-scrollbar {
+            display: none;
+        }
+        .tab-btn {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: none;
+            background: #e5e5ea;
+            color: var(--text-main);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        .tab-btn.active { background: var(--accent); color: #fff; }
+        
+        main { max-width: 1000px; margin: 24px auto; padding: 0 24px; }
+        
+        .nav-arrow {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 300;
+            color: var(--text-main);
+            text-decoration: none;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            z-index: 90;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+        .nav-arrow:hover {
+            background: #ffffff;
+            color: var(--accent);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            transform: translateY(-50%) scale(1.1);
+        }
+        .nav-arrow.disabled {
+            opacity: 0.2;
+            cursor: default;
+            pointer-events: none;
+            box-shadow: none;
+        }
+        .prev-arrow { left: 24px; }
+        .next-arrow { right: 24px; }
+
+        @media (max-width: 1120px) {
+            .prev-arrow { left: 8px; width: 38px; height: 38px; font-size: 22px; }
+            .next-arrow { right: 8px; width: 38px; height: 38px; font-size: 22px; }
+        }
+
+        .paper-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            border: 1px solid var(--border-color);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .paper-card:hover {
+            border-color: rgba(0, 102, 204, 0.3);
+            box-shadow: 0 6px 24px rgba(0,0,0,0.06);
+        }
+        
+        .card-header { display: flex; gap: 8px; margin-bottom: 12px; align-items: center; }
+        .badge { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 6px; text-transform: uppercase; }
+        .highlight-badge { background: #fff3dc; color: #b45309; border: 1px solid #fde68a; }
+        .journal-badge { background: #f1f5f9; color: #475569; }
+        .title-ja { font-size: 18px; font-weight: 700; margin-bottom: 6px; color: #0f172a; line-height: 1.35; }
+        .title-en { font-size: 13px; color: var(--text-sub); margin-bottom: 14px; font-style: italic; }
+        .meta-row { display: flex; gap: 16px; font-size: 12px; color: var(--text-sub); margin-bottom: 16px; flex-wrap: wrap; align-items: center; }
+        
+        .pmid-link {
+            color: var(--accent);
+            font-weight: 600;
+            background: #eff6ff;
+            padding: 3px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+        .pmid-link:hover {
+            background: #dbeafe;
+            text-decoration: underline;
+        }
+
+        .summary-box { background: #f8fafc; border-radius: 10px; padding: 14px; font-size: 13.5px; border: 1px solid #f1f5f9; }
+        .summary-item { margin-bottom: 6px; color: #334155; }
+        .summary-item:last-child { margin-bottom: 0; }
+        .summary-item strong { color: #0f172a; }
+
+        footer {
+            max-width: 1000px;
+            margin: 40px auto 0;
+            padding: 24px;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-sub);
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div>
+                <a href="../index.html" class="site-title-link">
+                    <div class="site-title">胆膵ジャーナルウォッチ Weekly</div>
+                </a>
+                <div class="sub-title">主要32誌から厳選した最新臨床研究ダイジェスト (2026年11月29日週)</div>
+            </div>
+            <select id="archive-select-dropdown" onchange="location.href=this.value" class="archive-select"><option value="#">読み込み中...</option></select>
+        </div>
+        <nav class="tabs-nav">
+            <button class="tab-btn active" onclick="filterCategory('all', this)">すべて</button>
+            <button class="tab-btn" onclick="filterCategory('highlight', this)">⭐ TOPハイライト</button>
+            <button class="tab-btn" onclick="filterCategory('endo', this)">1. 胆膵内視鏡</button>
+            <button class="tab-btn" onclick="filterCategory('pancreas-benign', this)">2. 膵良性疾患</button>
+            <button class="tab-btn" onclick="filterCategory('biliary-benign', this)">3. 胆道良性疾患</button>
+            <button class="tab-btn" onclick="filterCategory('cancer', this)">4. 膵・胆道悪性疾患</button>
+            <button class="tab-btn" onclick="filterCategory('case-report', this)">5. 症例報告</button>
+        </nav>
+    </header>
+
+    <div id="nav-arrows">
+        <span class="nav-arrow prev-arrow disabled">‹</span>
+        <span class="nav-arrow next-arrow disabled">›</span>
+    </div>
+
+    <main id="cards-container">
+        
+        <article class="paper-card endo highlight">
+            <div class="card-header">
+                <span class="badge highlight-badge">⭐ TOP HIGHLIGHT</span>
+                <span class="badge journal-badge">Endoscopy</span>
+            </div>
+            <h2 class="title-ja">切除不能悪性肺門部胆管閉塞の終生胆管ドレナージにおけるプラスチックステント管理と金属ステント留置の比較</h2>
+            <p class="title-en">Plastic stent-based management versus metal stent exposure for lifelong biliary drainage in unresectable malignant hilar biliary obstruction.</p>
+            <div class="meta-row">
+                <span>👤 Masuda A et al.</span>
+                <span>📅 2026-Nov-25</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42801913" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 42801913 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 多施設後ろ向きコホート研究（因果推論・周辺構造モデル解析） / 608例</div>
+                <div class="summary-item"><strong>主要結果:</strong> 全ドレナージ手技不能と定義された生涯ドレナージ不全（LDF）は21.4%に発生。SEMS曝露はプラスチックステント管理と比較してLDF発生のオッズを有意に上昇させ（調整OR 1.87, 95%CI 1.28-2.73）、医療費も高額であった。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> 化学療法で長期生存が期待される切除不能悪性肺門部胆管狭窄では、初回からの安易なSEMS留置がその後の挽回ドレナージを困難にし、終生ドレナージ破綻リスクを高める可能性に留意すべきである。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card endo highlight">
+            <div class="card-header">
+                <span class="badge highlight-badge">⭐ TOP HIGHLIGHT</span>
+                <span class="badge journal-badge">Gastrointestinal Endoscopy</span>
+            </div>
+            <h2 class="title-ja">ERCPにおけるEST後微小出血に対する自己組織化ペプチド止血戦略：多施設非劣性RCT（PROTECT-EST）</h2>
+            <p class="title-en">A peptide-first hemostatic strategy for oozing-type postsphincterotomy bleeding during endoscopic retrograde cholangiopancreatography: a multicenter noninferiority randomized controlled trial (PROTECT-EST).</p>
+            <div class="meta-row">
+                <span>👤 Ogura T et al.</span>
+                <span>📅 2026-Dec</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42250776" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 42250776 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 多施設共同無作為化非劣性比較試験（RCT） / 130例</div>
+                <div class="summary-item"><strong>主要結果:</strong> EST後滲出性出血に対する初回止血成功率はSAP群92.3%、バルーン圧迫群76.9%であり、非劣性基準を満たすとともに優越性を示した（群間差15.4%, p=0.027）。処置完了時間はSAP群で短縮し、レスキュー処置具使用頻度も有意に抑制された（7.7% vs 23.1%）。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> EST後のoozing出血に対して自己組織化ペプチド（PuraStat等）局所散布を第一選択とする戦略は、従来のバルーン圧迫法より迅速かつ確実に止血を得られる有用なアプローチである。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card biliary-benign highlight">
+            <div class="card-header">
+                <span class="badge highlight-badge">⭐ TOP HIGHLIGHT</span>
+                <span class="badge journal-badge">Journal of Hepatology</span>
+            </div>
+            <h2 class="title-ja">原発性硬化性胆管炎における肝硬度測定の臨床転帰予測能：国際多施設1,330例共同研究</h2>
+            <p class="title-en">Liver stiffness predicts clinical outcomes in primary sclerosing cholangitis: an international study of 1330 patients.</p>
+            <div class="meta-row">
+                <span>👤 Leung KK et al.</span>
+                <span>📅 2026-Nov-27</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43103473" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 43103473 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 国際多施設共同後ろ向きコホート研究（導出・外部検証） / 1,330例（LSM 4,549件）</div>
+                <div class="summary-item"><strong>主要結果:</strong> 対数変換LSMは複合転帰（非代償化・移植・死亡）の独立した予測因子であった（統合aHR 3.64）。特にLSM>15 kPaではイベントリスクが著明に上昇した（統合aHR 8.72）。経時的動態よりも直近の絶対値が強力な予測能を示した。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> PSC患者の長期リスク層別化およびモニタリングにおいて、非侵襲的な肝硬度測定（LSM>15 kPa）は極めて有用な日常臨床・治験のエンドポイントとなる。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card cancer highlight">
+            <div class="card-header">
+                <span class="badge highlight-badge">⭐ TOP HIGHLIGHT</span>
+                <span class="badge journal-badge">Gastrointestinal Endoscopy</span>
+            </div>
+            <h2 class="title-ja">膵癌術前胆道ドレナージにおけるプラスチックステントと金属ステントの長期予後比較：全国レジストリPSM解析</h2>
+            <p class="title-en">Long-term outcomes of plastic versus metal stents for preoperative biliary drainage in pancreatic cancer: a nationwide propensity score-matched analysis.</p>
+            <div class="meta-row">
+                <span>👤 Nagai K et al.</span>
+                <span>📅 2026-Dec</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42248481" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 42248481 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 全国規模データベース（NCD）傾向スコアマッチング研究 / 6,429例（ERCP群5,621例）</div>
+                <div class="summary-item"><strong>主要結果:</strong> PSM後の長期追跡（中央値63.1か月）において、全生存期間（OS）および無再発生存期間（RFS）はプラスチックステント群と金属ステント群の間で有意差を認めなかった。この同等性は術前化学療法（NAT）施行サブグループや術後合併症率においても同様であった。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> 膵癌の術前ドレナージ選択においてステント素材自体が長期腫瘍学的予後に与える影響はなく、待機期間や術前補助療法の予定期間に基づいたドレナージ開存性の観点から個別に選定すべきである。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card endo">
+            <div class="card-header">
+                
+                <span class="badge journal-badge">Endoscopy</span>
+            </div>
+            <h2 class="title-ja">ERCP後膵炎予防における生分解性膵管ステントとプラスチック膵管ステントの比較：多施設傾向スコア調整研究</h2>
+            <p class="title-en">Biodegradable versus plastic pancreatic stents for preventing post-ERCP pancreatitis: a multicenter propensity score-adjusted study.</p>
+            <div class="meta-row">
+                <span>👤 Galanakis V et al.</span>
+                <span>📅 2026-Dec</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42628939" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 42628939 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 多施設後ろ向きコホート研究（IPTW調整） / 355例</div>
+                <div class="summary-item"><strong>主要結果:</strong> PEP発生率はプラスチック群6.2% vs 生分解性群7.3%で、IPTW調整後リスク差に有意差は認めなかった（+3.59%, 95%CI -3.27〜+11.37）。一方、ステント抜去のための再内視鏡は生分解性群で0%（プラスチック群45.2%）と完全に回避された。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> 生分解性膵管ステントはプラスチックステントと同等のPEP予防効果を示し、抜去のための追加内視鏡検査を不要にする利便性と医療経済的メリットを有する。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card endo">
+            <div class="card-header">
+                
+                <span class="badge journal-badge">Gastrointestinal Endoscopy</span>
+            </div>
+            <h2 class="title-ja">胆嚢摘出後症候群の原因となる胆嚢管断端結石に対する内視鏡的管理：多施設共同研究</h2>
+            <p class="title-en">Endoscopic management of cystic duct remnant stones causing postcholecystectomy syndrome: a multicenter experience.</p>
+            <div class="meta-row">
+                <span>👤 Arif Y et al.</span>
+                <span>📅 2026-Dec</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42575378" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 42575378 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 多施設後ろ向き観察研究 / 21例</div>
+                <div class="summary-item"><strong>主要結果:</strong> 技術的成功率は95%（20/21）、臨床的成功率は91%（19/21）と高率であった。バルーン牽引のみでの結石除去は43%にとどまり、43%で胆道鏡併用EHL（電気水圧衝撃波砕石術）を要した。偶発症のPEPは2例（10%、いずれも軽症）であった。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> 胆嚢管断端結石に対するERCPは低侵襲かつ有効な根治手技であるが、嵌頓・大結石が多いため経口胆道鏡とEHLのスタンバイが不可欠である。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card endo">
+            <div class="card-header">
+                
+                <span class="badge journal-badge">Endoscopy</span>
+            </div>
+            <h2 class="title-ja">小胆管結石除去におけるスパイラル型バスケットと標準型バスケットの比較：多施設無作為化比較試験（ESCAPE試験）</h2>
+            <p class="title-en">The effect of spiral basket geometry on procedural efficiency and device escalation in small bile duct stones: a multicenter randomized controlled trial (ESCAPE trial).</p>
+            <div class="meta-row">
+                <span>👤 Ogura T et al.</span>
+                <span>📅 2026-Dec</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42526878" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 42526878 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 多施設前向き無作為化比較試験（RCT） / 200例（挿入施行193例）</div>
+                <div class="summary-item"><strong>主要結果:</strong> 8mm以下の総胆管結石において、10分以内・デバイス追加なしの初回処置成功率はスパイラル群が標準群より有意に高く（97.9% vs 85.4%, p=0.004, NNT=8）、総生食・牽引回数と処置時間、デバイス費用が有意に抑制された。最終結石除去率や偶発症は同等であった。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> 結石捕捉性に優れるスパイラル型バスケットの選択は、小胆管結石の破砕・把持困難による処置難航やデバイス追加を抑制し、処置効率を向上させる。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card endo">
+            <div class="card-header">
+                
+                <span class="badge journal-badge">Endoscopy</span>
+            </div>
+            <h2 class="title-ja">壊死性膵炎に対する即時ネクロセクトミーとステップアップ戦略の比較：RCTのシステマティックレビュー・メタアナリシス</h2>
+            <p class="title-en">Immediate versus step-up endoscopic transluminal necrosectomy in necrotizing pancreatitis: systematic review and meta-analysis of randomized controlled trials.</p>
+            <div class="meta-row">
+                <span>👤 Dimitrov D et al.</span>
+                <span>📅 2026-Dec</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42503311" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 42503311 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> システマティックレビュー・メタアナリシス（RCT対象） / 5試験・269例</div>
+                <div class="summary-item"><strong>主要結果:</strong> WONに対するドレナージと同時にネクロセクトミーを行う即時DENは、段階的ステップアップ群と比較して高い臨床的成功率（OR 2.56, 95%CI 1.03-6.37）および在院日数の短縮を示した。死亡率や重篤な有害事象発生率に有意差は認めなかった。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> WONに対する即時DENは感染巣の早期制御により入院期間短縮と治療成功に寄与する可能性があり、全身状態や壊死腔性状に応じた積極的適応の検討が支持される。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card endo">
+            <div class="card-header">
+                
+                <span class="badge journal-badge">Journal of Gastroenterology</span>
+            </div>
+            <h2 class="title-ja">血清トリプシン迅速測定によるERCP後膵炎の超早期予測能：多施設前向き研究</h2>
+            <p class="title-en">Immediate prediction of post-ERCP pancreatitis: a novel approach using serum trypsin.</p>
+            <div class="meta-row">
+                <span>👤 Tamura T et al.</span>
+                <span>📅 2026-Dec</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42412125" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 42412125 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 多施設前向き前向きコホート研究 / 463例</div>
+                <div class="summary-item"><strong>主要結果:</strong> ERCP直後（0時間）の血清トリプシン値（カットオフ2043 ng/mL）のPEP予測能はAUC 0.83であり、0時間の通常アミラーゼ（AUC 0.74）やリパーゼ（AUC 0.80）を有意に上回った。2時間値でもAUC 0.89と極めて高い診断精度を維持した。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> ERCP直後の血清トリプシン値は従来の膵酵素より早期・鋭敏にPEPを予測可能であり、当日早期退院の判断や予防的介入の層別化に直結する有望な指標である。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card endo">
+            <div class="card-header">
+                
+                <span class="badge journal-badge">Gastrointestinal Endoscopy</span>
+            </div>
+            <h2 class="title-ja">切除不能膵癌による遠位胆管閉塞に対する10-mm vs 14-mm大口径金属ステント留置の比較：多施設無作為化比較試験</h2>
+            <p class="title-en">A multicenter randomized controlled trial comparing 10-mm versus 14-mm metallic stents for distal biliary obstruction caused by unresectable pancreatic carcinoma.</p>
+            <div class="meta-row">
+                <span>👤 Ishiwatari H et al.</span>
+                <span>📅 2026-Dec</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42349763" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 42349763 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 多施設前向き無作為化比較試験（RCT） / 118例</div>
+                <div class="summary-item"><strong>主要結果:</strong> 再閉塞までの期間（TRBO）中央値は10-mm群で10.6か月、14-mm群では未到達（閉塞率41.7% vs 25.8%, p=0.08, TRBO p=0.10）と大口径群で延長傾向を示した。早期および晩期の有害事象発生率に両群間で有意差は認めなかった。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> 14-mm大口径金属ステントは遠位胆管閉塞の開存期間を延長する傾向があり安全性も同等であるが、統計的有意差の確立にはさらなる大規模検証が必要である。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card endo">
+            <div class="card-header">
+                
+                <span class="badge journal-badge">Gastrointestinal Endoscopy</span>
+            </div>
+            <h2 class="title-ja">十二指腸乳頭部腺腫に対する括約筋温存プレクロージャー併用内視鏡的乳頭切除術と従来法との比較：多施設後ろ向き研究</h2>
+            <p class="title-en">Sphincter-sparing preclosure technique-assisted endoscopic papillectomy versus conventional endoscopic papillectomy for duodenal papilla adenomas: a multicenter retrospective cohort study (with videos).</p>
+            <div class="meta-row">
+                <span>👤 Liu FQ et al.</span>
+                <span>📅 2026-Dec</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42342048" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 42342048 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 多施設後ろ向きコホート研究 / 68例（プレクロージャー群29例、従来群39例）</div>
+                <div class="summary-item"><strong>主要結果:</strong> 遅発性出血率は従来群の17.95%に対し、プレクロージャー群では0%と有意に低下した（p=0.017）。術中偶発的出血も有意に低減し、術後在院日数が短縮した。膵炎や穿孔などの発生率は両群間で同等であった。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> 乳頭切除後の括約筋外創面をクリップ縫合するプレクロージャー法は、胆膵口を温存しつつ術後遅発性出血を劇的に予防できる安全で優れた手法である。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card endo">
+            <div class="card-header">
+                
+                <span class="badge journal-badge">Gastrointestinal Endoscopy</span>
+            </div>
+            <h2 class="title-ja">胃静脈瘤に対する超音波内視鏡ガイド下コイル留置＋ゼラチンスポンジ vs コイル＋シアノアクリレートグルー塞栓術の比較RCT</h2>
+            <p class="title-en">Efficacy and safety of endoscopic ultrasound-guided coil embolization with gelatin sponge versus coil embolization with glue for gastric varices.</p>
+            <div class="meta-row">
+                <span>👤 Jhajharia A et al.</span>
+                <span>📅 2026-Dec</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42250777" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 42250777 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 単施設前向き無作為化比較試験（RCT） / 70例（各群35例）</div>
+                <div class="summary-item"><strong>主要結果:</strong> 両群とも技術的成功率は100%、初期臨床的成功率は同等（94.2% vs 91.4%）であった。しかし再介入率はゼラチンスポンジ群で有意に低く（17.1% vs 42.9%, p=0.035）、追跡中の累積再出血率も有意に低減された（5.7% vs 20%, p=0.04）。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> EUS下コイル留置に併用する硬化剤としてゼラチンスポンジ泥はグルーと同等の初期止血力を持ちつつ、塞栓物質剥脱に伴う再出血や再治療を大幅に軽減できる。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card endo">
+            <div class="card-header">
+                
+                <span class="badge journal-badge">Gastrointestinal Endoscopy</span>
+            </div>
+            <h2 class="title-ja">Billroth II法胃切除後患者のERCPにおけるキャップ装着直視鏡と側視鏡の比較：システマティックレビュー・メタアナリシス</h2>
+            <p class="title-en">Forward-viewing endoscopy with cap-fitting versus side-viewing duodenoscope for endoscopic retrograde cholangiopancreatography in Billroth II gastrectomy: a systematic review and meta-analysis.</p>
+            <div class="meta-row">
+                <span>👤 Guriam G et al.</span>
+                <span>📅 2026-Dec</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42250770" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 42250770 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> システマティックレビュー・メタアナリシス / 観察研究7編・約350例（727手技）</div>
+                <div class="summary-item"><strong>主要結果:</strong> キャップ装着直視内視鏡と十二指腸側視鏡の間で、胆管挿管成功率および臨床的成功率に有意差はみられなかった。全偶発症率も同等であったが、PEP発生率はキャップ装着直視鏡群で数値上高い傾向が示された（14.5% vs 6.7%, RR 2.11, p=0.08）。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> B-II再建後のERCPにおいてキャップ付き直視鏡は側視鏡と同等の処置成功率を達成するが、乳頭正面視困難に伴う膵管迷入などPEP増加傾向に留意した慎重な手技が求められる。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card endo">
+            <div class="card-header">
+                
+                <span class="badge journal-badge">Gastrointestinal Endoscopy</span>
+            </div>
+            <h2 class="title-ja">膵頭部主膵管結石に対する一次治療としてのEUS下膵胃吻合術先行経口膵管鏡下砕石術</h2>
+            <p class="title-en">Endoscopic ultrasound-guided pancreaticogastrostomy with subsequent pancreatoscopy-guided lithotripsy as a first-line approach for pancreatic head duct stones (with videos).</p>
+            <div class="meta-row">
+                <span>👤 Inoue T et al.</span>
+                <span>📅 2026-Dec</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42248480" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 42248480 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 単施設後ろ向きパイロット研究 / 20例</div>
+                <div class="summary-item"><strong>主要結果:</strong> 下流膵管狭窄を伴う膵頭部主膵管結石に対し、EUS-PGSの技術的成功率は95%（19/20）、成熟瘻孔を介したPOPL成功率は95%（18/19）で、完全結石除去率は89%（16/18）であった。重篤な偶発症はなく、症状再発は1例（6%）のみであった。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> 乳頭部狭窄等で経乳頭的到達が困難な膵頭部膵石に対し、成熟EUS-PGS瘻孔を経由した経口膵管鏡下砕石術は安全かつ確実な結石除去を可能にする有望なアプローチである。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card pancreas-benign">
+            <div class="card-header">
+                
+                <span class="badge journal-badge">Pancreatology</span>
+            </div>
+            <h2 class="title-ja">膵嚢胞性病変の経過観察における生活の質の維持：前向きMETAPAC研究の結果</h2>
+            <p class="title-en">Stable quality of life in pancreatic cystic lesion surveillance: Results of the prospective METAPAC study.</p>
+            <div class="meta-row">
+                <span>👤 Vornhülz M et al.</span>
+                <span>📅 2026-Nov-23</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43103908" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 43103908 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 前向き多施設コホート研究 / 375例（解析対象340例）</div>
+                <div class="summary-item"><strong>主要結果:</strong> 24か月の追跡期間中、患者のQOLは年齢や嚢胞径、切除の有無に関わらず安定して維持された。将来の健康に対する不安は有意に減少（p<0.001）し、医療満足度も高値で推移した。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> 膵嚢胞に対する構造化されたサーベイランスは過度な心理的負担を招かず、十分な説明と適切な管理のもとで良好なQOLを保ちながら継続可能である。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card pancreas-benign">
+            <div class="card-header">
+                
+                <span class="badge journal-badge">Gastroenterology</span>
+            </div>
+            <h2 class="title-ja">CFTR修飾薬レジメン別の急性膵炎発症シグナル：自発報告データベースを用いたファーマコビジランス解析</h2>
+            <p class="title-en">Acute Pancreatitis Reporting Across CFTR Modulators: A Regimen-Specific Pharmacovigilance Analysis.</p>
+            <div class="meta-row">
+                <span>👤 Dhali A et al.</span>
+                <span>📅 2026-Nov-25</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43085470" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 43085470 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 大規模自発報告データベース解析（FAERSおよびCanada Vigilance） / 13,151,960件（CFTR修飾薬32,822件）</div>
+                <div class="summary-item"><strong>主要結果:</strong> CFTR修飾薬全体で急性膵炎の報告リスク比が有意に上昇（ROR 2.27, 95%CI 1.98-2.59）。レジメン間差が顕著であり、イバカフトール単剤はコレクター併用療法と比較して急性膵炎の報告シグナルが有意に高かった。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> CFTR修飾薬導入時には急性膵炎発症リスクに留意が必要であり、特にイバカフトール単剤使用例では膵機能保持状態を含めた注意深い観察が求められる。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card pancreas-benign">
+            <div class="card-header">
+                
+                <span class="badge journal-badge">Journal of Gastroenterology</span>
+            </div>
+            <h2 class="title-ja">炎症性腸疾患患者における急性膵炎の臨床的特徴：本邦における全国多施設調査</h2>
+            <p class="title-en">Clinical characteristics of acute pancreatitis in patients with inflammatory bowel disease: a nationwide survey in Japan.</p>
+            <div class="meta-row">
+                <span>👤 Takikawa T et al.</span>
+                <span>📅 2026-Dec</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42371096" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 42371096 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 全国多施設後ろ向きコホート研究 / IBD患者24,849例（AP発症342例）</div>
+                <div class="summary-item"><strong>主要結果:</strong> IBD患者における急性膵炎合併率は1.4%で、病因は薬剤性が55.6%、自己免疫性膵炎（AIP）が10.8%であった。クローン病（CD）患者のAPは潰瘍性大腸炎（UC）より重症化率およびICU入室率が有意に高く（OR 2.96）、UCでは全結腸炎型やステロイド依存例でAP発症が多かった。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> IBDにおける急性膵炎は薬剤性とAIPの鑑別が極めて重要であり、特にクローン病合併例では重症化に警戒した早期集中治療的介入が求められる。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card biliary-benign">
+            <div class="card-header">
+                
+                <span class="badge journal-badge">Alimentary Pharmacology & Therapeutics</span>
+            </div>
+            <h2 class="title-ja">原発性硬化性胆管炎合併炎症性腸疾患におけるアドバンスト治療の有効性と安全性：メタアナリシス</h2>
+            <p class="title-en">Meta-Analysis: Safety and Effectiveness of Advanced Therapies in Inflammatory Bowel Disease Patients With Concomitant Primary Sclerosing Cholangitis.</p>
+            <div class="meta-row">
+                <span>👤 Elzubeir A et al.</span>
+                <span>📅 2026-Dec</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42904527" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 42904527 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> システマティックレビュー・メタアナリシス / 5研究・394例</div>
+                <div class="summary-item"><strong>主要結果:</strong> PSC-IBDに対するアドバンスト治療の臨床的寛解率は3か月で24.7%、6〜12か月で28.6%、ステロイドフリー寛解率は45.4%であった。有害事象による中止率は9.1%で忍容性は良好であったが、結腸直腸腫瘍の発生頻度は10.5%と高率であった。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> PSC-IBDに対する分子標的薬・生物学的製剤は一定の有効性と安全性を示すが、高い大腸腫瘍発生リスクに配慮した厳重なサーベイランス体制の維持が必須である。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card biliary-benign">
+            <div class="card-header">
+                
+                <span class="badge journal-badge">Alimentary Pharmacology & Therapeutics</span>
+            </div>
+            <h2 class="title-ja">小児肝移植後晩期イベントを予測する薬物動態・生化学的変動スコアの導出と外部検証</h2>
+            <p class="title-en">Pharmacokinetic and Pharmacodynamic Variability Predict Late Events After Paediatric Liver Transplantation: Derivation and External Validation of a Landmark Risk Score.</p>
+            <div class="meta-row">
+                <span>👤 Tang H et al.</span>
+                <span>📅 2026-Dec</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42712052" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 42712052 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 2施設後ろ向きランドマークコホート研究 / 導出群93例・検証群86例</div>
+                <div class="summary-item"><strong>主要結果:</strong> 移植後6〜12か月のタクロリムストラフ値変動（>25%）、AST変動（>50%）、総ビリルビン変動（>50%）を各1点としたスコアを構築。2〜3点の高リスク群は晩期合併症・死亡リスクが外部検証群でも著明に上昇した（HR 8.90, 5年AUC 0.789）。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> 単一時点の測定値ではなく、免疫抑制薬血中濃度と肝機能検査の縦断的ばらつきを捉えることで、小児肝移植後の長期有害イベントを高精度に層別化できる。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card cancer">
+            <div class="card-header">
+                
+                <span class="badge journal-badge">Journal of Gastroenterology</span>
+            </div>
+            <h2 class="title-ja">ゲノム層別化により同定された胆道癌の新規予後不良バイオマーカーKDM6A遺伝子変異</h2>
+            <p class="title-en">Genomic stratification reveals KDM6A alterations as a novel prognostic biomarker in biliary tract cancer.</p>
+            <div class="meta-row">
+                <span>👤 Fujiwara S et al.</span>
+                <span>📅 2026-Nov-27</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43102628" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 43102628 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 後ろ向き多施設ゲノム解析研究（Discovery群65例＋C-CAT検証群4,731例）</div>
+                <div class="summary-item"><strong>主要結果:</strong> C-CATコホートにおいてKDM6A変異は独立した全生存期間（OS）の不良予後因子として同定された（p=0.034）。さらにKDM6A変異例では免疫チェックポイント阻害薬（ICI）の生存ベネフィットが乏しく（p=0.012）、免疫療法抵抗性が示唆された。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> 胆道癌におけるKDM6A変異は生物学的悪性度とICI抵抗性を示す新規予後マーカーであり、プレシジョンメディシンにおける治療層別化に寄与する。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card cancer">
+            <div class="card-header">
+                
+                <span class="badge journal-badge">Journal of Hepatology</span>
+            </div>
+            <h2 class="title-ja">進行胆道癌に対する一次治療としてのイボネスシマブ＋ゲムシタビン＋シスプラチン併用療法：多施設第II相試験</h2>
+            <p class="title-en">Ivonescimab plus gemcitabine and cisplatin as first-line therapy for advanced biliary tract cancer: A multicenter, open-label phase II trial.</p>
+            <div class="meta-row">
+                <span>👤 Xu Q et al.</span>
+                <span>📅 2026-Dec</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42409321" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 42409321 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 多施設非盲検単群第II相臨床試験 / 30例</div>
+                <div class="summary-item"><strong>主要結果:</strong> PD-1/VEGF二重特異性抗体イボネスシマブとGC療法の併用により、ORRは66.7%、DCRは100%、中央値PFSは8.5か月、中央値OSは16.8か月を達成した。重篤な免疫・抗血管新生関連毒性は管理可能であった。MAP2K7高発現が耐性機序として示唆された。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> 抗PD-1/VEGF二特異性抗体の併用は進行胆道癌の一次治療において極めて有望な抗腫瘍効果を示し、既存のICI+化学療法を凌駕する新たな標準治療候補として期待される。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card cancer">
+            <div class="card-header">
+                
+                <span class="badge journal-badge">Journal of Hepatology</span>
+            </div>
+            <h2 class="title-ja">進行胆道癌に対するデュルバルマブとゲムシタビンベース各種併用化学療法：第IIIb相TOURMALINE試験の主解析結果</h2>
+            <p class="title-en">Durvalumab with gemcitabine-based chemotherapy regimens in advanced biliary tract cancer: Primary results from the phase IIIb TOURMALINE study.</p>
+            <div class="meta-row">
+                <span>👤 Oh DY et al.</span>
+                <span>📅 2026-Dec</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42402265" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 42402265 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 国際多施設非盲検第IIIb相試験 / 142例</div>
+                <div class="summary-item"><strong>主要結果:</strong> デュルバルマブと主治医選択の7種のGEM系レジメン併用において、6か月以内の治療関連Grade 3/4有害事象は50.7%で忍容可能であった。デュルバルマブ点滴時間の短縮（30分）も安全に実施でき、中央値PFSは7.39か月、中央値OSは13.50か月であった。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> リアルワールドの多様なGEM併用レジメン（GC不適例等）においてもデュルバルマブの併用は安全に実施可能であり、実臨床における治療選択肢の柔軟性を支持する。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card cancer">
+            <div class="card-header">
+                
+                <span class="badge journal-badge">Journal of Hepatology</span>
+            </div>
+            <h2 class="title-ja">切除不能肝内胆管癌に対する肝動注ポンプ化学療法（HAIP）：前向き臨床試験4件の患者個別データ統合解析</h2>
+            <p class="title-en">Hepatic artery infusion pump chemotherapy for unresectable intrahepatic cholangiocarcinoma: Pooled individual patient-level analysis of four clinical trials.</p>
+            <div class="meta-row">
+                <span>👤 Rousian M et al.</span>
+                <span>📅 2026-Dec</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42331230" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 42331230 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 第II相臨床試験4件の統合患者個別データ解析 / 142例</div>
+                <div class="summary-item"><strong>主要結果:</strong> 奏効率53%、病勢制御率96%であり、9%（13例）で外科的切除へ移行可能となった。全生存期間中央値は26か月、3年OS率は28%、5年OS率は15%と極めて良好な長期成績を示した。肝内病勢進行が死亡リスク増加と強く相関した。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> 切除不能肝限局性肝内胆管癌に対するHAIPと全身化学療法の併用は高い局所制御能と長期生存をもたらし、専門施設における強力な集学的治療オプションとなる。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card cancer">
+            <div class="card-header">
+                
+                <span class="badge journal-badge">Journal of Gastroenterology</span>
+            </div>
+            <h2 class="title-ja">対照正常組織比較メタボローム解析による胆道癌のコリンリン脂質前駆体代謝異常の解明</h2>
+            <p class="title-en">Paired tumor-normal metabolomic profiling reveals alterations in choline phospholipid precursor metabolism in biliary tract cancer.</p>
+            <div class="meta-row">
+                <span>👤 Suto H et al.</span>
+                <span>📅 2026-Dec</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42329389" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 42329389 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> ヒト胆道癌切除組織メタボロームプロファイリング研究 / 71例（癌・非癌ペア組織）</div>
+                <div class="summary-item"><strong>主要結果:</strong> CE-TOFMS解析により、ホスホリルコリンやCDPコリン、エタノールアミンリン酸などのグリセロリン脂質代謝前駆体が腫瘍組織で顕著に増加していた。その他、アミノ糖・ヌクレオチド糖代謝やニコチン酸代謝の協調的リプログラミングが同定された。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> 胆道癌特有のリン脂質合成経路の亢進が病態解明や代謝経路を標的とした新規治療標的・診断バイオマーカー探索の基盘となる。</div>
+            </div>
+        </article>
+        
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Pancreatobiliary Journal Watch Weekly. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const CURRENT_DATE = "2026-11-29";
+        const IS_ROOT = false;
+
+        fetch('../archives.json')
+            .then(res => res.json())
+            .then(dates => {
+                if (!dates || dates.length === 0) return;
+
+                const latestDate = dates[0];
+                const pastDates = dates.slice(1);
+                const selectEl = document.getElementById('archive-select-dropdown');
+                selectEl.innerHTML = '';
+
+                const topPath = '../index.html';
+                const archPrefix = '';
+
+                const optLatest = document.createElement('option');
+                optLatest.value = topPath;
+                optLatest.textContent = `最新号 (${latestDate})`;
+                if (CURRENT_DATE === latestDate) optLatest.selected = true;
+                selectEl.appendChild(optLatest);
+
+                pastDates.forEach(pDate => {
+                    const opt = document.createElement('option');
+                    opt.value = `weekly-${pDate}.html`;
+                    opt.textContent = `${pDate}号`;
+                    if (pDate === CURRENT_DATE) opt.selected = true;
+                    selectEl.appendChild(opt);
+                });
+
+                const idx = dates.indexOf(CURRENT_DATE);
+                const prevDate = (idx >= 0 && idx < dates.length - 1) ? dates[idx + 1] : null;
+                const nextDate = (idx > 0) ? dates[idx - 1] : null;
+
+                const arrowsContainer = document.getElementById('nav-arrows');
+                let prevHtml = '<span class="nav-arrow prev-arrow disabled">‹</span>';
+                let nextHtml = '<span class="nav-arrow next-arrow disabled">›</span>';
+
+                if (prevDate) {
+                    prevHtml = `<a href="weekly-${prevDate}.html" class="nav-arrow prev-arrow" title="前の週（過去号）へ">‹</a>`;
+                }
+
+                if (nextDate) {
+                    const nextUrl = (nextDate === latestDate) ? '../index.html' : `weekly-${nextDate}.html`;
+                    nextHtml = `<a href="${nextUrl}" class="nav-arrow next-arrow" title="次の週（最新方向）へ">›</a>`;
+                }
+
+                arrowsContainer.innerHTML = prevHtml + nextHtml;
+            })
+            .catch(err => console.error("Archive JSON load error:", err));
+
+        function filterCategory(cat, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const cards = document.querySelectorAll('.paper-card');
+            cards.forEach(card => {
+                if (cat === 'all') {
+                    card.style.display = 'block';
+                } else {
+                    if (card.classList.contains(cat)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') {
+                const prevBtn = document.querySelector('.prev-arrow:not(.disabled)');
+                if (prevBtn) prevBtn.click();
+            } else if (e.key === 'ArrowRight') {
+                const nextBtn = document.querySelector('.next-arrow:not(.disabled)');
+                if (nextBtn) nextBtn.click();
+            }
+        });
+    </script>
+</body>
+</html>
