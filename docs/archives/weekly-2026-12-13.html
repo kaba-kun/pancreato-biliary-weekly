@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>胆膵ジャーナルウォッチ Weekly | 主要32誌の最新臨床研究ダイジェスト</title>
+    <meta name="description" content="主要32誌から厳選した胆膵疾患・胆膵内視鏡領域の最新臨床研究（Original Article）ウィークリーダッシュボード。">
+    <meta property="og:title" content="胆膵ジャーナルウォッチ Weekly">
+    <meta property="og:description" content="主要32誌から厳選した胆膵領域の最新臨床研究・要約ダイジェスト。">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%94%AC%3C/text%3E%3C/svg%3E">
+    <style>
+        :root {
+            --bg-color: #f5f5f7;
+            --text-main: #1d1d1f;
+            --text-sub: #86868b;
+            --card-bg: #ffffff;
+            --accent: #0066cc;
+            --border-color: rgba(0, 0, 0, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: 40px;
+        }
+        
+        header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 0 12px;
+        }
+        .header-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .site-title-link {
+            text-decoration: none;
+            color: inherit;
+        }
+        .site-title-link:hover .site-title {
+            color: var(--accent);
+        }
+        .site-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--text-main); transition: color 0.2s ease; }
+        .sub-title { font-size: 13px; color: var(--text-sub); margin-top: 2px; }
+        .archive-select {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: #fff;
+            font-size: 13px;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+        
+        nav.tabs-nav {
+            max-width: 1000px;
+            margin: 12px auto 0;
+            padding: 0 24px;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            white-space: nowrap;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        nav.tabs-nav::-webkit-scrollbar {
+            display: none;
+        }
+        .tab-btn {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: none;
+            background: #e5e5ea;
+            color: var(--text-main);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        .tab-btn.active { background: var(--accent); color: #fff; }
+        
+        main { max-width: 1000px; margin: 24px auto; padding: 0 24px; }
+        
+        .nav-arrow {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 300;
+            color: var(--text-main);
+            text-decoration: none;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            z-index: 90;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+        .nav-arrow:hover {
+            background: #ffffff;
+            color: var(--accent);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            transform: translateY(-50%) scale(1.1);
+        }
+        .nav-arrow.disabled {
+            opacity: 0.2;
+            cursor: default;
+            pointer-events: none;
+            box-shadow: none;
+        }
+        .prev-arrow { left: 24px; }
+        .next-arrow { right: 24px; }
+
+        @media (max-width: 1120px) {
+            .prev-arrow { left: 8px; width: 38px; height: 38px; font-size: 22px; }
+            .next-arrow { right: 8px; width: 38px; height: 38px; font-size: 22px; }
+        }
+
+        .paper-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            border: 1px solid var(--border-color);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .paper-card:hover {
+            border-color: rgba(0, 102, 204, 0.3);
+            box-shadow: 0 6px 24px rgba(0,0,0,0.06);
+        }
+        
+        .card-header { display: flex; gap: 8px; margin-bottom: 12px; align-items: center; }
+        .badge { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 6px; text-transform: uppercase; }
+        .highlight-badge { background: #fff3dc; color: #b45309; border: 1px solid #fde68a; }
+        .journal-badge { background: #f1f5f9; color: #475569; }
+        .title-ja { font-size: 18px; font-weight: 700; margin-bottom: 6px; color: #0f172a; line-height: 1.35; }
+        .title-en { font-size: 13px; color: var(--text-sub); margin-bottom: 14px; font-style: italic; }
+        .meta-row { display: flex; gap: 16px; font-size: 12px; color: var(--text-sub); margin-bottom: 16px; flex-wrap: wrap; align-items: center; }
+        
+        .pmid-link {
+            color: var(--accent);
+            font-weight: 600;
+            background: #eff6ff;
+            padding: 3px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+        .pmid-link:hover {
+            background: #dbeafe;
+            text-decoration: underline;
+        }
+
+        .summary-box { background: #f8fafc; border-radius: 10px; padding: 14px; font-size: 13.5px; border: 1px solid #f1f5f9; }
+        .summary-item { margin-bottom: 6px; color: #334155; }
+        .summary-item:last-child { margin-bottom: 0; }
+        .summary-item strong { color: #0f172a; }
+
+        footer {
+            max-width: 1000px;
+            margin: 40px auto 0;
+            padding: 24px;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-sub);
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div>
+                <a href="../index.html" class="site-title-link">
+                    <div class="site-title">胆膵ジャーナルウォッチ Weekly</div>
+                </a>
+                <div class="sub-title">主要32誌から厳選した最新臨床研究ダイジェスト (2026年12月13日週)</div>
+            </div>
+            <select id="archive-select-dropdown" onchange="location.href=this.value" class="archive-select"><option value="#">読み込み中...</option></select>
+        </div>
+        <nav class="tabs-nav">
+            <button class="tab-btn active" onclick="filterCategory('all', this)">すべて</button>
+            <button class="tab-btn" onclick="filterCategory('highlight', this)">⭐ TOPハイライト</button>
+            <button class="tab-btn" onclick="filterCategory('endo', this)">1. 胆膵内視鏡</button>
+            <button class="tab-btn" onclick="filterCategory('pancreas-benign', this)">2. 膵良性疾患</button>
+            <button class="tab-btn" onclick="filterCategory('biliary-benign', this)">3. 胆道良性疾患</button>
+            <button class="tab-btn" onclick="filterCategory('cancer', this)">4. 膵・胆道悪性疾患</button>
+            <button class="tab-btn" onclick="filterCategory('case-report', this)">5. 症例報告</button>
+        </nav>
+    </header>
+
+    <div id="nav-arrows">
+        <span class="nav-arrow prev-arrow disabled">‹</span>
+        <span class="nav-arrow next-arrow disabled">›</span>
+    </div>
+
+    <main id="cards-container">
+        
+        <article class="paper-card endo highlight">
+            <div class="card-header">
+                <span class="badge highlight-badge">⭐ TOP HIGHLIGHT</span>
+                <span class="badge journal-badge">Endoscopy</span>
+            </div>
+            <h2 class="title-ja">膵切除術後膵液瘻・体液貯留に対する超音波内視鏡下ドレナージ術（EUS-guided drainage）の臨床的成功予測因子</h2>
+            <p class="title-en">Predictors of clinical success in endoscopic ultrasound-guided drainage of postoperative pancreatic fluid collections.</p>
+            <div class="meta-row">
+                <span>👤 Hellinckx H et al.</span>
+                <span>📅 2026-Dec-08</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42887557" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 42887557 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 多施設後方視的コホート研究 / 265例</div>
+                <div class="summary-item"><strong>主要結果:</strong> 経皮的・外科的追加処置を回避した臨床的成功率は73.2%（194/265例）であり、60.4%は初回単回のEUS手技のみで治癒した。外科・経皮的ステップアップを要したのは7.6%のみであった。膵頭十二指腸切除術に比べ、尾側膵切除術後の症例では再介入率が有意に高く（31.6% vs 19.6%）、より複雑な治療経過を辿る傾向が示された。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> 術後膵体液貯留（POPFC）に対するEUS下ドレナージは高い有効性と安全性を有する第一選択の低侵襲治療であるが、膵体尾部切除後症例では難治化・再介入リスクを念頭に置いた管理が必要である。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card cancer highlight">
+            <div class="card-header">
+                <span class="badge highlight-badge">⭐ TOP HIGHLIGHT</span>
+                <span class="badge journal-badge">Pancreas</span>
+            </div>
+            <h2 class="title-ja">高グレード膵上皮内腫瘍（High-grade PanIN）の病理・画像所見の対比研究：日本膵癌早期診断研究会（JEDPAC）多施設共同研究</h2>
+            <p class="title-en">Comparative Study of Pathological and Imaging Findings in High-grade Pancreatic Intraepithelial Neoplasia: A Multicenter Analysis by the Japan Study Group on Early Detection of Pancreatic Cancer (JEDPAC).</p>
+            <div class="meta-row">
+                <span>👤 Hanada K et al.</span>
+                <span>📅 2027-Jan-01</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42641132" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 42641132 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 多施設後方視的共同研究 / 浸潤癌を伴わない切除高グレードPanIN 50例</div>
+                <div class="summary-item"><strong>主要結果:</strong> 5年全生存率は92%であったが残膵再発を12%に認めた。主膵管進展例では進展長が微小であっても限局性主膵管狭窄が高頻度に検出され、管外病変の進展に伴い超音波上の低エコー域や局所膵萎縮が増加した。細胞学的感度はEUS-FNA（25.0%）に比べ、経鼻膵管ドレナージを用いた連続膵液細胞診（SPACE）で77.1%と極めて高値を示した。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> 非腫瘤形成性の上皮内癌（HG-PanIN）の最早期徴候は「限局性主膵管狭窄」であり、EUSでの膵管周囲変化の描出とSPACEによる膵液細胞診を組み合わせることが早期根治切除への突破口となる。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card cancer highlight">
+            <div class="card-header">
+                <span class="badge highlight-badge">⭐ TOP HIGHLIGHT</span>
+                <span class="badge journal-badge">Gut</span>
+            </div>
+            <h2 class="title-ja">低有病率下で肉眼的に不可視な早期膵癌を検出する次世代AIモデル（REDMOD）の開発と多施設外部検証</h2>
+            <p class="title-en">Next-generation AI for visually occult pancreatic cancer detection in a low-prevalence setting with longitudinal stability and multi-institutional generalisability.</p>
+            <div class="meta-row">
+                <span>👤 Mukherjee S et al.</span>
+                <span>📅 2026-Dec-07</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42049489" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 42049489 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 多施設診断能・アルゴリズム開発検証研究 / 訓練969例・独立テスト493例・外部検証619例</div>
+                <div class="summary-item"><strong>主要結果:</strong> AIフレームワークREDMODは、通常CTで確定診断前（中央値475日前）の目視不能な潜在性膵癌をAUC 0.82・感度73.0%で同定し、放射線科医の感度（38.9%）を約2倍上回った（診断24か月以上前では68.0% vs 23.0%と約3倍）。外部コホートでも81.3%〜87.5%の高い特異度を維持した。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> 肉眼的に認識困難な前臨床段階の膵癌微細構造変化を捉えるAI技術であり、通常CT画像から無症状期の早期膵癌を高精度にスクリーニングできる革新的ツールとして期待される。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card cancer highlight">
+            <div class="card-header">
+                <span class="badge highlight-badge">⭐ TOP HIGHLIGHT</span>
+                <span class="badge journal-badge">Lancet</span>
+            </div>
+            <h2 class="title-ja">切除可能および境界切除可能膵癌に対する術前PAXG療法 vs mFOLFIRINOX療法の第3相無作為化比較試験（PACT-21 CASSANDRA）</h2>
+            <p class="title-en">Preoperative mFOLFIRINOX versus PAXG for stage I-III resectable and borderline resectable pancreatic ductal adenocarcinoma (PACT-21 CASSANDRA): results of the first randomisation analysis of a randomised, open-label, 2 × 2 factorial phase 3 trial.</p>
+            <div class="meta-row">
+                <span>👤 Reni M et al.</span>
+                <span>📅 2026-Dec-20</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/41275879" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 41275879 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 多施設共同非盲検第3相RCT / 260例（PAXG群132例 vs mFOLFIRINOX群128例）</div>
+                <div class="summary-item"><strong>主要結果:</strong> 術前PAXG療法（シスプラチン+nab-パクリタキセル+カペシタビン+ゲムシタビン）は、標準治療であるmFOLFIRINOX群に比べ無イベント生存期間（EFS）を有意に延長した（中央値16.0か月 vs 10.2か月; HR 0.63, 95% CI: 0.47-0.84; p=0.0018）。Grade 3以上の有害事象発生率はPAXG群66%、mFOLFIRINOX群61%と同等であった。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> 切除可能・境界切除可能膵癌に対する術前化学療法として、4剤併用PAXG療法はmFOLFIRINOXを有意に上回るEFS改善を示し、新たな標準的術前療法の選択肢・比較対照レジメンとして確立した。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card endo">
+            <div class="card-header">
+                
+                <span class="badge journal-badge">Gastrointestinal Endoscopy</span>
+            </div>
+            <h2 class="title-ja">造影ハーモニックEUS（CE-EUS）の定性的画像診断における検者間一致度：欧州24名の内視鏡医による検証</h2>
+            <p class="title-en">QUALITATIVE CONTRAST-ENHANCED EUS INTERPRETATION: AN INTEROBSERVER AGREEMENT STUDY ACROSS 24 EUROPEAN READERS.</p>
+            <div class="meta-row">
+                <span>👤 Tacelli M et al.</span>
+                <span>📅 2026-Dec-07</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43148870" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 43148870 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 後方視的多施設観察研究（画像評価研究） / 欧州16施設・読影医24名・病変60例（動画）</div>
+                <div class="summary-item"><strong>主要結果:</strong> 定性的CE-EUS解釈の全体的な検者間一致度（Fleiss' κ）はわずか〜中等度にとどまり、病変タイプ分類で最高（κ=0.47）、動態パラメータではκ=0.21〜0.38と低かった。エキスパートと非エキスパートでTIC解析に対する診断正解率（31〜71%）に有意差はなく、経験年数に関わらず目視による定性的評価の再現性には限界があった。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> CE-EUSの定性的目視評価の一致度は術者の経験を問わず低いため、主観的診断の過信を避け、TIC定量解析やAI画像診断ツールの導入・標準化が望まれる。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card endo">
+            <div class="card-header">
+                
+                <span class="badge journal-badge">Pancreas</span>
+            </div>
+            <h2 class="title-ja">膵癌診断における膵管内擦過細胞診およびFISH検査の安全性と診断能</h2>
+            <p class="title-en">Safety and Diagnostic Performance of Pancreatic Duct Brushings for Detecting Pancreatic Cancer.</p>
+            <div class="meta-row">
+                <span>👤 Mitsuhashi S et al.</span>
+                <span>📅 2027-Jan-01</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42720991" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 42720991 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 単施設後方視的コホート研究 / ERCP下膵管擦過施行例205例</div>
+                <div class="summary-item"><strong>主要結果:</strong> 膵悪性腫瘍に対する通常細胞診の感度は31.4%、特異度95.9%（AUC 0.64）であった。異常FISH所見の併用により感度は54.3%、特異度87.7%（AUC 0.71）へと向上した。偶発症としてERCP後膵炎（PEP）を7.8%（16例）、出血を1.0%、微小穿孔を0.5%に認めた。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> 膵管擦過細胞診単独の感度は限定的であるが、FISHの併用で感度を50%超に引き上げられる。ERCP後膵炎リスク（約8%）を考慮しつつ、EUS-FNA困難例や主膵管病変の鑑別に有用な選択肢となる。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card pancreas-benign">
+            <div class="card-header">
+                
+                <span class="badge journal-badge">Pancreas</span>
+            </div>
+            <h2 class="title-ja">慢性膵炎患者における経済的困窮の実態：NIH All of Us研究プログラムからの知見</h2>
+            <p class="title-en">Financial Hardship in Chronic Pancreatitis: Insights from the All of Us Program.</p>
+            <div class="meta-row">
+                <span>👤 Choate R et al.</span>
+                <span>📅 2026-Dec-09</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/43158285" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 43158285 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 後方視的観察研究（大規模データベース解析） / 慢性膵炎患者1,023例</div>
+                <div class="summary-item"><strong>主要結果:</strong> 慢性膵炎患者の43.5%が医療費支払いに不安を抱えており、歯科治療の断念（21.5%）や処方薬の未購入（19.6%）、交通手段（17.3%）や費用（14.1%）による受診遅延が有意に高頻度であった。若年および低年収が独立した危険因子であり、心不全、COPD、肝硬変などの他疾患と比較しても同等以上の経済的困窮度を示した。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> 慢性膵炎患者は他慢性疾患と同等以上に深刻な経済的毒性・困窮を抱えており、服薬アドヒアランス低下や治療中断を防ぐために社会的・経済的支援の介入が不可欠である。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card pancreas-benign">
+            <div class="card-header">
+                
+                <span class="badge journal-badge">Pancreas</span>
+            </div>
+            <h2 class="title-ja">急性膵炎の再発回数と新規糖尿病発症リスクの関連性：米国リアルワールドデータ解析</h2>
+            <p class="title-en">Relationship Between Number of Acute Pancreatitis Episodes and Risk of New-onset Diabetes in the United States: A Real-world Data Analysis.</p>
+            <div class="meta-row">
+                <span>👤 Ba DM et al.</span>
+                <span>📅 2027-Jan-01</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42677975" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 42677975 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 後方視的大規模レセプトコホート研究 / 急性膵炎患者16,184例（40,712人年）</div>
+                <div class="summary-item"><strong>主要結果:</strong> 単回急性膵炎群と比較して、再発性急性膵炎（RAP）群では新規糖尿病発症リスクが有意に上昇した（補正HR 1.92, 95% CI: 1.61-2.29）。発症リスクは膵炎再発回数に比例して増加し、女性（補正HR 2.44）や若年層（18〜46歳、補正HR 2.56）、非喫煙者において特に強い相関が認められた。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> 急性膵炎の再発は膵性糖尿病の発症リスクを倍増させる。特に若年や女性の再発患者では、退院後の長期的な血糖モニタリングと早期介入体制の構築が重要である。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card pancreas-benign">
+            <div class="card-header">
+                
+                <span class="badge journal-badge">Pancreas</span>
+            </div>
+            <h2 class="title-ja">慢性膵炎の機能的バイオマーカーとしての膵液中消化酵素活性の有用性：内視鏡的パイロット研究</h2>
+            <p class="title-en">Pancreatic Fluid Enzymes as a Functional Chronic Pancreatitis Biomarker: A Pilot Endoscopic Study.</p>
+            <div class="meta-row">
+                <span>👤 Hill RL et al.</span>
+                <span>📅 2027-Jan-01</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42657664" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 42657664 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 前向きパイロット研究 / 慢性膵炎20例 vs 対照群10例</div>
+                <div class="summary-item"><strong>主要結果:</strong> セクレチン負荷30分後に内視鏡下採取した膵液中の蛋白補正酵素活性において、慢性膵炎群では対照群と比較してリパーゼおよびトリプシン活性が有意に低下していた（AUC≧0.82, P=0.01）。対照群の86%が5種全酵素で正常値を示したのに対し、慢性膵炎群では43%のみであり、重症度に伴う段階的な活性低下傾向が確認された。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> セクレチン負荷後の内視鏡的膵液採取による酵素活性測定は、慢性膵炎の早期・機能的膵外分泌不全を捉える高精度な局所バイオマーカーとして期待される。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card cancer">
+            <div class="card-header">
+                
+                <span class="badge journal-badge">Pancreas</span>
+            </div>
+            <h2 class="title-ja">3相ダイナミック造影CTを用いた膵管癌早期発見のための画像所見：症例対照研究</h2>
+            <p class="title-en">Early Detection of Pancreatic Adenocarcinoma Using Triple-phase Contrast-enhanced Computed Tomography: A Case-control Study.</p>
+            <div class="meta-row">
+                <span>👤 Hayashi T et al.</span>
+                <span>📅 2027-Jan-01</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42820378" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 42820378 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 単施設後方視的症例対照研究 / 膵癌38例（190区域） vs 対照152例（760区域）</div>
+                <div class="summary-item"><strong>主要結果:</strong> 確定診断の3〜36か月前の前駆CT（prediagnostic CT）において、将来の膵癌発生区域の34.0%に何らかの異常所見を認めた（対照区域では2.0%）。多変量解析にて、各相における膵実質の造影不良/濃淡差（different attenuation）、主膵管狭窄、局所性膵実質萎縮が膵癌発症の独立した有意な予測所見であった。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> 早期膵癌では腫瘤形成前に局所性萎縮、主膵管狭窄、相ごとの不均一な造影パターンなどの微細所見が先行するため、高リスク群における3相CTの注意深い読影が早期発見の鍵となる。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card cancer">
+            <div class="card-header">
+                
+                <span class="badge journal-badge">Pancreas</span>
+            </div>
+            <h2 class="title-ja">術前化学療法後に根治切除を行った切除可能・境界切除可能膵癌におけるカヘキシアインデックス（CXI）の予後予測能</h2>
+            <p class="title-en">Prognostic Utility of the Cachexia Index in Resectable and Borderline Resectable Pancreatic Cancer Treated With Neoadjuvant Chemotherapy.</p>
+            <div class="meta-row">
+                <span>👤 Tsuruta S et al.</span>
+                <span>📅 2027-Jan-01</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42623055" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 42623055 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 単施設後方視的コホート研究 / 75例</div>
+                <div class="summary-item"><strong>主要結果:</strong> 総骨格筋面積・血清アルブミン・NLRから算出するS-CXIの低値群は、無再発生存期間（P=0.02）および全生存期間（P=0.013）が有意に短縮していた。多変量解析において低S-CXIは再発（HR 1.81, P=0.045）および死亡（HR 2.16, P=0.033）の独立した危険因子であった（腸腰筋面積ベースのP-CXIでは有意差なし）。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> 術前治療前の総骨格筋面積に基づくカヘキシアインデックス（S-CXI）は簡便かつ強力な予後予測因子であり、術前集学的治療期間中の積極的な栄養・運動介入の層別化に活用できる。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card cancer">
+            <div class="card-header">
+                
+                <span class="badge journal-badge">Pancreas</span>
+            </div>
+            <h2 class="title-ja">播種性血管内凝固症候群（DIC）を合併した切除不能進行膵癌に対する化学療法の治療成績と実行可能性</h2>
+            <p class="title-en">Chemotherapy for Unresectable Pancreatic Cancer Complicated by Disseminated Intravascular Coagulation: A Retrospective Cohort Study.</p>
+            <div class="meta-row">
+                <span>👤 Nagata K et al.</span>
+                <span>📅 2027-Jan-01</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42616029" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 42616029 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 単施設後方視的コホート研究 / 進行膵癌284例（うちDIC合併19例）</div>
+                <div class="summary-item"><strong>主要結果:</strong> DIC合併率は6.7%（腫瘍性10例、感染性9例）。腫瘍性DICは極めて予後不良で中央OSは1.3か月であった（非DIC群は10.4か月、多変量HR 3.6）。抗凝固療法を併用しつつ化学療法を導入し得た腫瘍性DIC 8例中4例（50%）で一時的なDIC離脱が得られたが、腫瘍進行とともに再燃を認めた。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> 癌性DICを合併した膵癌は極めて予後不良であるが、全身状態の保たれた厳選症例では支持療法・抗凝固療法併用下の抗癌剤投与により一時的な病態コントロールと離脱が期待できる。</div>
+            </div>
+        </article>
+        
+        <article class="paper-card cancer">
+            <div class="card-header">
+                
+                <span class="badge journal-badge">Pancreas</span>
+            </div>
+            <h2 class="title-ja">若年発症膵癌は高齢発症膵癌に比べ予後良好である：SEERデータベース大規模解析</h2>
+            <p class="title-en">Early-Onset Pancreatic Cancer Is Associated With Better Survival: A SEER Population-Based Analysis.</p>
+            <div class="meta-row">
+                <span>👤 Liengswangwong K et al.</span>
+                <span>📅 2027-Jan-01</span>
+                <a href="https://pubmed.ncbi.nlm.nih.gov/42536506" target="_blank" rel="noopener noreferrer" class="pmid-link">PMID: 42536506 ↗</a>
+            </div>
+            <div class="summary-box">
+                <div class="summary-item"><strong>研究デザイン:</strong> 大規模人口ベース後方視的コホート研究 / 131,839例（若年発症6,366例、高齢発症125,473例）</div>
+                <div class="summary-item"><strong>主要結果:</strong> 若年発症群（EOPC）の中央OSは9か月、高齢発症群（LOPC）は6か月であり、病期、組織型、手術や化学療法の施行有無を多変量調整後もEOPCで有意に良好であった。この生存期間の優位性は全病期および手術・化学療法施行サブグループで一貫していた（放射線治療群のみ有意差なし）。</div>
+                <div class="summary-item"><strong>臨床的要点:</strong> 若年発症膵癌は病期や治療介入を補正しても高齢発症例より良好な予後を示し、PSの良好さや積極的治療完遂力に加え、生物学的特性の違いが関与している可能性が示唆される。</div>
+            </div>
+        </article>
+        
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Pancreatobiliary Journal Watch Weekly. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const CURRENT_DATE = "2026-12-13";
+        const IS_ROOT = false;
+
+        fetch('../archives.json')
+            .then(res => res.json())
+            .then(dates => {
+                if (!dates || dates.length === 0) return;
+
+                const latestDate = dates[0];
+                const pastDates = dates.slice(1);
+                const selectEl = document.getElementById('archive-select-dropdown');
+                selectEl.innerHTML = '';
+
+                const topPath = '../index.html';
+                const archPrefix = '';
+
+                const optLatest = document.createElement('option');
+                optLatest.value = topPath;
+                optLatest.textContent = `最新号 (${latestDate})`;
+                if (CURRENT_DATE === latestDate) optLatest.selected = true;
+                selectEl.appendChild(optLatest);
+
+                pastDates.forEach(pDate => {
+                    const opt = document.createElement('option');
+                    opt.value = `weekly-${pDate}.html`;
+                    opt.textContent = `${pDate}号`;
+                    if (pDate === CURRENT_DATE) opt.selected = true;
+                    selectEl.appendChild(opt);
+                });
+
+                const idx = dates.indexOf(CURRENT_DATE);
+                const prevDate = (idx >= 0 && idx < dates.length - 1) ? dates[idx + 1] : null;
+                const nextDate = (idx > 0) ? dates[idx - 1] : null;
+
+                const arrowsContainer = document.getElementById('nav-arrows');
+                let prevHtml = '<span class="nav-arrow prev-arrow disabled">‹</span>';
+                let nextHtml = '<span class="nav-arrow next-arrow disabled">›</span>';
+
+                if (prevDate) {
+                    prevHtml = `<a href="weekly-${prevDate}.html" class="nav-arrow prev-arrow" title="前の週（過去号）へ">‹</a>`;
+                }
+
+                if (nextDate) {
+                    const nextUrl = (nextDate === latestDate) ? '../index.html' : `weekly-${nextDate}.html`;
+                    nextHtml = `<a href="${nextUrl}" class="nav-arrow next-arrow" title="次の週（最新方向）へ">›</a>`;
+                }
+
+                arrowsContainer.innerHTML = prevHtml + nextHtml;
+            })
+            .catch(err => console.error("Archive JSON load error:", err));
+
+        function filterCategory(cat, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const cards = document.querySelectorAll('.paper-card');
+            cards.forEach(card => {
+                if (cat === 'all') {
+                    card.style.display = 'block';
+                } else {
+                    if (card.classList.contains(cat)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') {
+                const prevBtn = document.querySelector('.prev-arrow:not(.disabled)');
+                if (prevBtn) prevBtn.click();
+            } else if (e.key === 'ArrowRight') {
+                const nextBtn = document.querySelector('.next-arrow:not(.disabled)');
+                if (nextBtn) nextBtn.click();
+            }
+        });
+    </script>
+</body>
+</html>
